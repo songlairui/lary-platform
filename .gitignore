@@ -2,7 +2,9 @@
 node_modules/
 
 # Build output
+.output/
 dist/
+drizzle/
 
 # Environment
 .env

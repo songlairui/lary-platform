@@ -1,18 +1,24 @@
-import { defineConfig } from "eslint/config";
+import pluginTs from "@typescript-eslint/eslint-plugin";
+import parserTs from "@typescript-eslint/parser";
 
-export default defineConfig([
+export default [
   {
-    ignores: ["dist/**/*", "node_modules/**/*"],
+    ignores: [".output/**/*", "node_modules/**/*", "drizzle/**/*", "*.gen.tsx", "dist/**/*"],
   },
   {
-    files: ["**/*.ts"],
+    files: ["**/*.ts", "**/*.tsx"],
     languageOptions: {
-      ecmaVersion: 2022,
-      sourceType: "module",
+      parser: parserTs,
+      parserOptions: {
+        ecmaVersion: 2022,
+        sourceType: "module",
+        ecmaFeatures: { jsx: true },
+      },
     },
+    plugins: { "@typescript-eslint": pluginTs },
     rules: {
-      "no-unused-vars": "error",
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
       "no-console": ["warn", { allow: ["warn", "error"] }],
     },
   },
-]);
+];
